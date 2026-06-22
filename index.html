@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who — Identity & Access</title>
+<link href="loginwho.css" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+</style>
+</head>
+<body>
+
+<div id="toast">Connexion réussie ✓</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="logo-icon">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="11" y="7" width="16" height="12" rx="8" stroke="white" stroke-width="3" fill="none"/>
+        <rect x="6" y="17" width="26" height="18" rx="4" fill="white" fill-opacity="0.95"/>
+        <circle cx="19" cy="24" r="3.5" fill="#2575a8"/>
+        <rect x="17.5" y="26" width="3" height="5" rx="1.5" fill="#2575a8"/>
+      </svg>
+    </div>
+    <div class="brand-name">
+      <span class="w">w</span><span class="h-o">ho</span>
+    </div>
+    <div class="brand-sub">I am Who</div>
+  </div>
+
+  <div class="card-body">
+    <div class="field">
+      <label for="username">Nom d'utilisateur</label>
+      <div class="input-wrap">
+        <input type="text" id="username" autocomplete="username" />
+        <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <div class="input-wrap">
+        <input type="password" id="password" autocomplete="current-password" />
+        <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Connexion</button>
+  </div>
+
+  <div class="card-footer" onclick="handleClick(event)">
+    <a href="#" class="forgot-link">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Mot de passe oublié
+    </a>
+  </div>
+</div>
+
+<script>
+function handleLogin() {
+  const username = document.getElementById('username').value.trim();
+  if (!username) {
+    document.getElementById('username').focus();
+    return;
+  }
+  window.location.href = "rainbowed.html";
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleLogin();
+});
+</script>
+
+<script>
+function handleClick() {
+  window.location.href = "rainbowed-pssw.html";
+}
+</script>
+</body>
+</html>
